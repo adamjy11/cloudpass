@@ -1,0 +1,15 @@
+{
+  "peaks_main": {
+    "width": 3638,
+    "height": 1300,
+    "skyline": 244
+  },
+  "sky": {
+    "width": 6144,
+    "height": 1195,
+    "elevTop": 64,
+    "elevBottom": -6,
+    "sunU": 0.58837890625,
+    "sunElev": 12.041015625
+  }
+}

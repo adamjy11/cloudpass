@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101e30"><link rel="icon" href="data:,">
+<title>云海之上 · 破云</title>
+<link rel="stylesheet" href="./src/cloudpass/style.css">
+</head>
+<body>
+<canvas aria-label="风口至日照金山的三维旅程"></canvas>
+<div class="shade"></div>
+<header>
+  <div class="brand"><svg viewBox="0 0 50 32" width="45"><path d="M1 28 15 9l4 5L26 3l22 25H1Zm8 0 10-14 5 7 6-7 10 14M20 13l5 2 2-4 5 1" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>雪山纪行</div>
+  <div class="tools">
+    <button id="weather" aria-expanded="false" aria-controls="modes"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><span>随旅程</span><svg viewBox="0 0 20 20" width="13"><path d="m5 8 5 5 5-5"/></svg></button>
+    <div id="modes" hidden><button data-mode="auto">随旅程</button><button data-mode="gold">日照金山</button><button data-mode="snow">暴风雪</button><button data-mode="night">极夜</button></div>
+    <button id="clean" title="纯净画面 (H)" aria-label="纯净画面"><svg viewBox="0 0 24 24"><path d="M2 12Q12-3 22 12 12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+    <button id="full" title="全屏" aria-label="全屏"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button>
+  </div>
+</header>
+<main>
+  <div class="over">ABOVE THE CLOUDS</div>
+  <h1>云海之上</h1>
+  <button id="begin"><svg viewBox="0 0 24 24"><path d="M7 4 20 12 7 20Z" fill="currentColor"/></svg>播放破云段</button>
+</main>
+<div id="chapter"><span>03</span> 风口</div>
+<div id="pins"></div>
+<aside id="detail" hidden><strong></strong><p></p><button>返回旅程</button></aside>
+<footer>
+  <button id="toggle" aria-label="播放"><svg viewBox="0 0 24 24" fill="currentColor"><path id="glyph" d="M7 4 20 12 7 20Z"/></svg></button>
+  <div class="track">
+    <input type="range" id="seek" min="0" max="1000" value="0" aria-label="旅程进度">
+    <div id="ticks"><button data-p="50">风口</button><button data-p="60">穿云</button><button data-p="66">初见</button><button data-p="76">金山</button></div>
+  </div>
+  <time>00:00 <em>/ 00:18</em></time>
+</footer>
+<button id="restore" hidden>显示界面</button>
+<div id="status" role="status">正在加载实景雪山与冰岩…</div>
+<script type="module" src="./src/cloudpass/main.js"></script>
+</body></html>
