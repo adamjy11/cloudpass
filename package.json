@@ -7,7 +7,15 @@
   "scripts": {
     "dev": "vite",
     "test": "node scripts/check-cloudpass.mjs",
-    "build": "node scripts/build-cloudpass.mjs && cp dist-cloudpass/云海之上-破云.html docs/index.html"
+    "build": "node scripts/build-cloudpass.mjs && cp dist-cloudpass/云海之上-破云.html docs/index.html",
+    "preview": "vite preview --port 4173",
+    "blender:build": "node scripts/build-blender.mjs",
+    "blender:qa": "node scripts/build-blender.mjs --qa",
+    "blender:prop:build": "node scripts/build-blender.mjs --asset showcase_prop",
+    "blender:prop:qa": "node scripts/build-blender.mjs --asset showcase_prop --qa",
+    "assets:inspect": "npx --yes @gltf-transform/cli inspect public/models/hero.glb",
+    "assets:inspect:prop": "npx --yes @gltf-transform/cli inspect public/models/showcase_prop.glb",
+    "build:web": "vite build && cp dist/cloudpass.html dist/index.html"
   },
   "dependencies": {
     "three": "^0.186.0"

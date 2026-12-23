@@ -13,3 +13,11 @@
 执行 `npm test` 检查相机轨迹，再运行 `npm run build`。构建需要 zip 和 unzip。先在浏览器打开 `docs/index.html` 核对离线播放，再将源码和更新后的页面一起提交到 main。GitHub Pages 从 main 的 /docs 自动发布。
 
 [运镜、交互和构建说明](docs/cloudpass-preview.md) · [实景素材来源与授权](src/cloudpass/assets/CREDITS.md)
+
+## 下载和复现
+
+[v1.0.0 发行版](https://github.com/adamjy11/cloudpass/releases/tag/v1.0.0) 提供单文件 HTML 和破云段源码 ZIP。下载 HTML 后可断网双击打开。Pages 首页与离线版共用同一个文件，包含近景 GLB、烘焙贴图、天空和山峰照片。
+
+- 仓库内执行 `npm run build:web` 可另行生成分离资源的 Vite 版，部署整个 `dist/` 目录即可。旧展台的开发入口是 `/studio.html`。
+- 重新生成冰岩需要 Blender 5.2+。在仓库根目录执行 `blender -b --factory-startup --python-exit-code 1 -P blender/build_cloudpass_ice_rock.py -- --publish`，输出源场景到 `blender/scenes/`，模型到 `public/models/`。复核烘焙结果及镜头净空后再更新 `blender/scenes/cloudpass_v3.ready`。直接运行网页无需重新烘焙。
+- [五幕分镜初稿](docs/snow-mountain.md) 记录前期构想。最终发布范围为 18 秒的破云段。

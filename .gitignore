@@ -3,3 +3,12 @@ dist-cloudpass/
 .DS_Store
 __pycache__/
 *.log
+.playwright-mcp/
+dist/
+blender/scenes/*.blend
+blender/scenes/*.blend[0-9]*
+blender/scenes/*.tmp.glb
+blender/qa/
+*.pyc
+.env
+.env.*

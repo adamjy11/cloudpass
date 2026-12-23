@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="obsidian">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Three.js × Blender Studio — 实时 3D 动态网页引擎</title>
+    <meta
+      name="description"
+      content="结合 Blender 5.2 无头建模导出管线与 Three.js 实时渲染的动态 3D 网页工作室，支持 GitHub Pages 直接部署。"
+    />
+  </head>
+  <body>
+    <canvas id="scene-canvas" aria-label="Interactive 3D Canvas"></canvas>
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-title">THREE.JS × BLENDER</span>
+        <span class="brand-badge">LIVE STUDIO</span>
+      </div>
+
+      <nav class="nav-pills" aria-label="章节导航">
+        <button class="nav-pill active" data-section="0">01 概览</button>
+        <button class="nav-pill" data-section="1">02 Blender 管线</button>
+        <button class="nav-pill" data-section="2">03 Three.js 引擎</button>
+        <button class="nav-pill" data-section="3">04 主题实验</button>
+      </nav>
+
+      <div class="top-actions">
+        <button id="toggle-orbit" class="ghost-btn" type="button" title="切换滚动运镜或自由拖拽观察">
+          自由探索：关
+        </button>
+      </div>
+    </header>
+
+    <aside class="telemetry-bar" aria-live="polite">
+      <div class="telemetry-item">
+        <span class="t-label">ASSET</span>
+        <span id="stat-asset" class="t-value">Loading GLB…</span>
+      </div>
+      <div class="telemetry-item">
+        <span class="t-label">TRIS</span>
+        <span id="stat-tris" class="t-value">—</span>
+      </div>
+      <div class="telemetry-item">
+        <span class="t-label">CLIPS</span>
+        <span id="stat-clips" class="t-value">—</span>
+      </div>
+      <div class="telemetry-item">
+        <span class="t-label">FPS</span>
+        <span id="stat-fps" class="t-value">—</span>
+      </div>
+    </aside>
+
+    <aside id="inspector-card" class="inspector-card" aria-live="polite">
+      <div class="inspector-eyebrow">BLENDER MESH INSPECTOR</div>
+      <div id="inspector-name" class="inspector-name">点击或悬停 3D 部件查看详情</div>
+      <p id="inspector-desc" class="inspector-desc">
+        模型由 Blender 5.2 Python 脚本程序化生成，保留原始网格命名、倒角法线、PBR 材质与无缝循环关键帧动画。
+      </p>
+      <div class="inspector-meta">
+        <span id="inspector-mat">Material: —</span>
+        <span id="inspector-tris">Tris: —</span>
+      </div>
+    </aside>
+
+    <div class="controls-dock" aria-label="实时场景控制">
+      <div class="theme-switcher" id="theme-switcher" role="group" aria-label="主题预设"></div>
+      <div class="dock-divider" aria-hidden="true"></div>
+      <button id="btn-cinema" class="dock-btn active" type="button">电影光效</button>
+      <button id="btn-wireframe" class="dock-btn" type="button">线框</button>
+      <button id="btn-pause" class="dock-btn" type="button">暂停动画</button>
+      <button id="btn-reset-cam" class="dock-btn" type="button">重置视角</button>
+    </div>
+
+    <main id="scroll-story" class="story-container">
+      <section class="chapter chapter-hero" data-chapter="0">
+        <div class="chapter-card">
+          <p class="eyebrow">BLENDER 5.2 LTS → GLB → THREE.JS r186</p>
+          <h1>兼备 Blender 与 Three.js 的<br />实时 3D 动态网页</h1>
+          <p class="lead">
+            你看到的这座精密星仪核心并非纯前端代码拼装，而是由本机 Blender 5.2 无头脚本真实建模、赋予 PBR 材质与循环动画后导出为
+            <code>hero.glb</code>，再交由 Three.js 实时光影与滚动镜头驱动。
+          </p>
+          <div class="cta-row">
+            <button id="btn-enter-explore" class="primary-btn" type="button">开启自由 3D 交互</button>
+            <a class="secondary-btn" href="#chapter-themes">切换主题风格 ↓</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter chapter-right" data-chapter="1">
+        <div class="chapter-card">
+          <p class="eyebrow">02 / BLENDER HARD-SURFACE PIPELINE</p>
+          <h2>代码驱动的 Blender 资产工坊</h2>
+          <p>
+            基于 <code>threejs.cc/?cat=skills</code> 中的 <code>blender-hardsurface-modeling</code>、
+            <code>blender-asset-qa</code> 与 <code>blender-export-pipelines</code> 规范：
+            所有部件统一采用 <code>SM_*</code> 与 <code>M_*</code> 命名，一键执行 <code>npm run blender:build</code> 即可重算网格、质检并热更新网页模型。
+          </p>
+          <div class="part-chips" id="part-chips">
+            <button class="part-chip" data-part="SM_Pedestal" type="button">底座 SM_Pedestal</button>
+            <button class="part-chip" data-part="SM_OuterRing" type="button">外环 SM_OuterRing</button>
+            <button class="part-chip" data-part="SM_InnerRing" type="button">内环 SM_InnerRing</button>
+            <button class="part-chip" data-part="SM_CrystalCore" type="button">晶核 SM_CrystalCore</button>
+            <button class="part-chip" data-part="SM_BeaconNodes" type="button">信标 SM_BeaconNodes</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter chapter-left" data-chapter="2">
+        <div class="chapter-card">
+          <p class="eyebrow">03 / THREE.JS REAL-TIME ENGINE</p>
+          <h2>滚动叙事、光影氛围与零卡顿渲染</h2>
+          <p>
+            内置 <code>GLTFLoader + DRACOLoader + MeshoptDecoder</code>、<code>RoomEnvironment</code> 物理反射、
+            <code>ACESFilmic</code> 色调映射、<code>AnimationMixer</code> 动画播放、<code>InstancedMesh</code> 粒子场以及部件级射线拾取，兼顾桌面端质感与移动端帧率。
+          </p>
+          <ul class="feature-list">
+            <li><span>相机编排</span> 随滚动平滑过渡镜头与焦点，随时切入 OrbitControls 自由观察</li>
+            <li><span>资产管线</span> 兼容 <code>gltf-transform</code> Draco / Meshopt / WebP 压缩</li>
+            <li><span>GitHub Pages</span> Vite 相对路径构建 + GitHub Actions 自动部署</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="chapter-themes" class="chapter chapter-center" data-chapter="3">
+        <div class="chapter-card chapter-card-wide">
+          <p class="eyebrow">04 / DYNAMIC THEME SANDBOX</p>
+          <h2>主题随时可定，底层引擎已就绪</h2>
+          <p>
+            点击下方预设实时感受材质、灯光、雾效与界面的瞬时切换。接下来只要选定你的正式主题（例如产品 3D 官网、赛博城市、未来温室、交互艺术展馆或个人作品集），我们就能直接在此项目上迭代 Blender 模型与 Three.js 场景。
+          </p>
+          <div class="theme-cards" id="theme-cards"></div>
+        </div>
+      </section>
+    </main>
+
+    <div id="loading-overlay" class="loading-overlay">
+      <div class="loading-spinner"></div>
+      <div id="loading-text" class="loading-text">正在加载 Blender 3D 资产…</div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
